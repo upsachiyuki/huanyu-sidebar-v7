@@ -3,9 +3,9 @@
   "loading_order": 100,
   "requires": [],
   "optional": [],
-  "js": "loader-1.1.0.js",
+  "js": "loader-1.1.1.js",
   "author": "yuki",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "hooks": {
     "disable": "disableHuanyuV7",
     "delete": "deleteHuanyuV7"

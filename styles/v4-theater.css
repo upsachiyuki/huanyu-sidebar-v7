@@ -74,6 +74,7 @@
 
   /* L1-3 顶栏沉底（原帖孤儿代码修正落地）：Dock 从左栏右侧起对齐 #sheld */
   #top-bar {
+    display: block !important;
     position: fixed !important;
     top: auto !important;
     bottom: 0 !important;
@@ -82,6 +83,7 @@
     width: auto !important;
     height: var(--topBarBlockSize) !important;
     z-index: 3005 !important;
+    pointer-events: auto !important;
   }
 
   body:not(.waifuMode) #sheld {
@@ -90,13 +92,18 @@
     bottom: var(--topBarBlockSize) !important;
   }
 
-  /* L1-4 全局去边框（原帖原样移植） */
+  /* L1-4 全局去边框（保留左侧嵌入工具栏的右修边细线） */
   #top-bar,
-  #top-settings-holder,
   #sheld,
   #chat,
   #send_form {
     border: 0 !important;
+    outline: 0 !important;
+  }
+
+  #top-settings-holder {
+    border: 0 !important;
+    border-right: 1px solid var(--hy7-rail-border) !important;
     outline: 0 !important;
   }
 }
@@ -188,16 +195,14 @@ body.reduced-motion .mes .mes_buttons {
 
   /* L2-1 金色 Dock（两段式悬浮胶囊）
      下段 = 沉底 #top-bar 底座；上段 = #send_form 输入区，
-     两段左右对齐、底边无缝相接 */
+     两段左右对齐、底边无缝相接，背景跟随自适应输入栏表面变量 */
   #top-bar {
     box-sizing: border-box;
     border-radius: 0 0 var(--hy-dock-radius) var(--hy-dock-radius) !important;
-    border: 1px solid rgba(251, 219, 179, 0.18) !important;
+    border: 1px solid var(--hy7-input-border) !important;
     border-top: 0 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -6px 18px rgba(0, 0, 0, 0.3) !important;
-    background:
-      linear-gradient(180deg, rgba(251, 219, 179, 0.1), transparent 60%),
-      linear-gradient(180deg, #121415, #0f1521) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 -4px 14px rgba(0, 0, 0, 0.24) !important;
+    background: var(--hy7-input-bg) !important;
     backdrop-filter: blur(var(--hy-blur)) !important;
     -webkit-backdrop-filter: blur(var(--hy-blur)) !important;
     padding-bottom: max(var(--hy-dock-gap), env(safe-area-inset-bottom, 0px)); /* L4-1 */
@@ -207,12 +212,10 @@ body.reduced-motion .mes .mes_buttons {
     margin-inline: var(--hy-dock-gap) !important;
     width: auto !important;
     border-radius: var(--hy-dock-radius) var(--hy-dock-radius) 0 0 !important;
-    border: 1px solid rgba(251, 219, 179, 0.18) !important;
+    border: 1px solid var(--hy7-input-border) !important;
     border-bottom: 0 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -4px 16px rgba(0, 0, 0, 0.28) !important;
-    background:
-      linear-gradient(180deg, rgba(251, 219, 179, 0.1), transparent 60%),
-      linear-gradient(180deg, #121415, #0f1521) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 -4px 14px rgba(0, 0, 0, 0.22) !important;
+    background: var(--hy7-input-bg) !important;
     backdrop-filter: blur(var(--hy-blur)) !important;
     -webkit-backdrop-filter: blur(var(--hy-blur)) !important;
   }

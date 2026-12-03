@@ -66,18 +66,44 @@ html[data-hy7-skin="v6"] {
   --hy7-inline-code-border: rgba(255, 255, 255, 0.12);
   --hy7-scroll-thumb: rgba(255, 255, 255, 0.22);
   --hy7-scroll-thumb-hover: rgba(255, 255, 255, 0.38);
+
+  /* Codex 嵌入式侧栏 / 抽屉 / 顶栏 / 输入栏自适应表面 Token */
+  --hy7-rail-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(24, 24, 24, 0.96)) 82%, #0b0b0b);
+  --hy7-rail-border: rgba(255, 255, 255, 0.09);
+  --hy7-rail-btn-bg: transparent;
+  --hy7-rail-btn-hover: rgba(255, 255, 255, 0.07);
+  --hy7-rail-btn-active: rgba(168, 180, 255, 0.14);
+  --hy7-rail-btn-border: rgba(255, 255, 255, 0.12);
+  --hy7-rail-btn-radius: 10px;
+  --hy7-panel-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(24, 24, 24, 0.96)) 92%, #121212);
+  --hy7-panel-border: rgba(255, 255, 255, 0.10);
+  --hy7-drawer-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(24, 24, 24, 0.96)) 94%, #121212);
+  --hy7-sheld-bg: var(--SmartThemeChatTintColor, rgba(24, 24, 24, 0.96));
+  --hy7-input-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(24, 24, 24, 0.96)) 52%, var(--hy7-surface));
+  --hy7-input-border: rgba(255, 255, 255, 0.12);
+  --hy7-input-focus-border: rgba(168, 180, 255, 0.44);
+  --hy7-input-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  --hy7-control-bg: color-mix(in srgb, var(--SmartThemeBlurTintColor, rgba(24, 24, 24, 0.96)) 70%, #101010);
+  --hy7-btn-bg: rgba(255, 255, 255, 0.05);
+  --hy7-btn-hover-bg: rgba(255, 255, 255, 0.10);
+  --hy7-header-bg: var(--hy7-surface-1);
+  --hy7-header-bg-size: auto;
+  --hy-area-line: rgba(255, 255, 255, 0.10);
+}
+
+@supports not (color: color-mix(in srgb, white, black)) {
+  :root,
+  html[data-hy7-skin="v6"] {
+    --hy7-rail-bg: #111111;
+    --hy7-panel-bg: rgba(24, 24, 24, 0.96);
+    --hy7-drawer-bg: rgba(24, 24, 24, 0.96);
+    --hy7-sheld-bg: rgba(24, 24, 24, 0.96);
+    --hy7-input-bg: #222222;
+    --hy7-control-bg: #181818;
+  }
 }
 
 html[data-hy7-version="v7"] body {
-  --SmartThemeBodyColor: rgba(242,242,242,1);
-  --SmartThemeEmColor: rgba(168,180,255,1);
-  --SmartThemeQuoteColor: rgba(190,190,190,1);
-  --SmartThemeBlurTintColor: rgba(24,24,24,.96);
-  --SmartThemeChatTintColor: rgba(24,24,24,.96);
-  --SmartThemeUserMesBlurTintColor: rgba(34,34,34,.98);
-  --SmartThemeBotMesBlurTintColor: rgba(24,24,24,.98);
-  --SmartThemeBorderColor: rgba(255,255,255,.10);
-  --SmartThemeShadowColor: transparent;
   background: var(--hy7-bg) !important;
   color: var(--hy7-text) !important;
   font-family: Inter, ui-sans-serif, "Segoe UI", "Noto Sans SC", sans-serif !important;
@@ -112,7 +138,7 @@ html[data-hy7-version="v7"] body #chat {
   max-width: none !important;
   min-width: 0 !important;
   box-sizing: border-box !important;
-  background: var(--hy7-bg) !important;
+  background: transparent !important;
   border: 0 !important;
   backdrop-filter: none !important;
 }
@@ -123,30 +149,55 @@ html[data-hy7-version="v7"] body #form_sheld {
   width: 100% !important;
   margin: 0 !important;
   padding: 12px 14px 14px !important;
-  background: linear-gradient(to bottom, transparent, var(--hy7-bg) 28%) !important;
+  background: transparent !important;
 }
 
-/* The fixed native top-bar spans an invisible rectangle in several themes.
-   Let clicks pass through that rectangle while preserving its real controls. */
-html[data-hy7-version="v7"] body #top-bar { pointer-events: none !important; }
-html[data-hy7-version="v7"] body #top-bar > * { pointer-events: auto; }
+/* Codex uses the left host-rail; keep empty native #top-bar completely invisible. */
+html[data-hy7-version="v7"] body #top-bar {
+  display: none !important;
+  pointer-events: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
 
-html[data-hy7-version="v7"] body #send_form {
+html[data-hy7-version="v7"] body #send_form,
+html[data-hy7-version="v7"] body.no-blur #send_form {
   width: calc(100% - 18px) !important;
   max-width: var(--hy7-welcome-width) !important;
   min-height: 84px !important;
   margin: 0 auto !important;
   padding: 8px 10px !important;
-  background: var(--hy7-surface) !important;
-  border: 1px solid rgba(255,255,255,.12) !important;
+  background: var(--hy7-input-bg) !important;
+  border: 1px solid var(--hy7-input-border) !important;
   border-radius: 14px !important;
-  box-shadow: 0 12px 28px rgba(0,0,0,.20) !important;
-  backdrop-filter: none !important;
+  box-shadow: var(--hy7-input-shadow) !important;
+  backdrop-filter: blur(var(--hy-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--hy-blur)) !important;
+}
+
+html[data-hy7-version="v7"] body #nonQRFormItems {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-hy7-version="v7"] body #extensionsMenuButton,
+html[data-hy7-version="v7"] body #options_button {
+  color: var(--hy7-text-2) !important;
+}
+
+html[data-hy7-version="v7"] body #extensionsMenuButton:hover,
+html[data-hy7-version="v7"] body #options_button:hover {
+  color: var(--hy7-text) !important;
+  filter: none !important;
 }
 
 html[data-hy7-version="v7"] body #send_form:has(#send_textarea:focus-visible) {
-  border-color: rgba(168,180,255,.42) !important;
-  box-shadow: 0 0 0 1px rgba(124,108,242,.16), 0 12px 28px rgba(0,0,0,.20) !important;
+  border-color: var(--hy7-input-focus-border) !important;
+  box-shadow: 0 0 0 1px var(--hy7-accent-soft), var(--hy7-input-shadow) !important;
 }
 
 html[data-hy7-version="v7"] body #send_textarea {
@@ -402,24 +453,31 @@ html[data-hy7-mode="host-rail"] body {
   --hy-gold-soft: rgba(168,180,255,.18);
 }
 html[data-hy7-mode="host-rail"] body #top-settings-holder {
-  background: var(--hy7-rail) !important;
-  border-right-color: var(--hy7-border) !important;
+  background: var(--hy7-rail-bg) !important;
+  border-right-color: var(--hy7-rail-border) !important;
   box-shadow: none !important;
 }
 html[data-hy7-mode="host-rail"] body #top-settings-holder .drawer-icon {
   color: var(--hy7-text-2) !important;
-  background: transparent !important;
+  background: var(--hy7-rail-btn-bg) !important;
   border-color: transparent !important;
-  border-radius: 9px !important;
+  border-radius: var(--hy7-rail-btn-radius) !important;
   box-shadow: none !important;
 }
-html[data-hy7-mode="host-rail"] body #top-settings-holder .drawer-icon:hover,
-html[data-hy7-mode="host-rail"] body #top-settings-holder .drawer-icon.openIcon {
+html[data-hy7-mode="host-rail"] body #top-settings-holder .drawer-icon.closedIcon:hover {
   color: var(--hy7-text) !important;
-  background: var(--hy7-hover) !important;
+  background: var(--hy7-rail-btn-hover) !important;
+  border-color: var(--hy7-rail-btn-border) !important;
   transform: none !important;
 }
-html[data-hy7-mode="host-rail"] body #sheld { background: var(--hy7-bg) !important; }
+html[data-hy7-mode="host-rail"] body #top-settings-holder .drawer-icon.openIcon {
+  color: var(--hy7-text) !important;
+  background: var(--hy7-rail-btn-active) !important;
+  border-color: var(--hy7-border-l2) !important;
+  box-shadow: inset 2px 0 0 var(--hy7-accent-2) !important;
+  transform: none !important;
+}
+html[data-hy7-mode="host-rail"] body #sheld { background: var(--hy7-sheld-bg) !important; }
 
 @media (max-width: 1099px) {
   html[data-hy7-version="v7"] body #chat > .mes { padding-left: 12px !important; padding-right: 12px !important; }

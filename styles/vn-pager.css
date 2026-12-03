@@ -109,6 +109,8 @@ html[data-hy7-skin] body #chat > .mes.hy7-user-source:not(.hy7-user-source-revea
     max-height: none !important;
     min-height: 0 !important;
     margin: 0 !important;
+    border-top: 0 !important;
+    border-radius: 0 !important;
     flex: 1 1 auto !important;
     box-sizing: border-box !important;
   }

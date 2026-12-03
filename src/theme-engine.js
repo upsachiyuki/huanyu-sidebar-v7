@@ -1,6 +1,6 @@
 import { HY_THEMES, SKINS } from '../themes.js';
 import { applyNativeThemeSettings } from '../theme-runtime.js';
-import { STYLE_IDS } from './constants.js';
+import { SKIN_STYLESHEETS, STYLE_IDS } from './constants.js';
 import { assetUrl, byId } from './utils.js';
 import { RESTORE_STORAGE_KEY, ctx, save, settings, skinActive } from './state.js';
 
@@ -260,7 +260,10 @@ export function createThemeEngine({
 
     try {
       const basePromise = mountManagedStylesheet(STYLE_IDS.base, resolveUrl('styles/base.css'), { doc, waitLoad });
-      const themePromise = mountManagedStylesheet(STYLE_IDS.theme, resolveUrl(theme.css), { doc, waitLoad });
+      const skinCssPath = SKIN_STYLESHEETS[id];
+      const themePromise = skinCssPath
+        ? mountManagedStylesheet(STYLE_IDS.theme, resolveUrl(skinCssPath), { doc, waitLoad })
+        : (byId(STYLE_IDS.theme, doc)?.remove?.(), Promise.resolve(null));
       const pagerPromise = s.vnPager
         ? mountManagedStylesheet(STYLE_IDS.pager, resolveUrl('styles/vn-pager.css'), { doc, waitLoad })
         : (byId(STYLE_IDS.pager, doc)?.remove?.(), Promise.resolve(null));

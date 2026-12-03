@@ -304,8 +304,19 @@ test('theme engine applies v4/v6 with base.css first, syncs attributes, and clea
   assert.equal(hostCtx.powerUserSettings.waifuMode, true);
   assert.equal(doc.documentElement.querySelector('meta[name="theme-color"]').getAttribute('content'), '#181818');
 
-  const linkIds = doc.head.querySelectorAll('link').map((l) => l.id);
+  const links = doc.head.querySelectorAll('link');
+  const linkIds = links.map((l) => l.id);
   assert.deepEqual(linkIds, ['hy7-base-css', 'hy7-theme-css', 'hy7-pager-css']);
+  assert.match(doc.getElementById('hy7-base-css').getAttribute('href'), /styles\/base\.css\?v=/);
+  assert.match(doc.getElementById('hy7-theme-css').getAttribute('href'), /styles\/v6-codex\.css\?v=/);
+  assert.match(doc.getElementById('hy7-pager-css').getAttribute('href'), /styles\/vn-pager\.css\?v=/);
+
+  // Switch to v4 and verify skin stylesheet swaps cleanly to v4-theater.css
+  const okV4 = await engine.applySkin('v4');
+  assert.equal(okV4, true);
+  assert.equal(doc.documentElement.getAttribute('data-hy7-skin'), 'v4');
+  assert.equal(doc.documentElement.getAttribute('data-hy7-version'), null);
+  assert.match(doc.getElementById('hy7-theme-css').getAttribute('href'), /styles\/v4-theater\.css\?v=/);
 
   // Advanced align override sets/clears attribute cleanly
   settings().advanced.textAlign = 'justify';

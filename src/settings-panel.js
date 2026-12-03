@@ -12,14 +12,28 @@ const SKIN_LABELS = Object.freeze({
 
 function buildSettingsCss() {
   return `
-    #${PANEL_ID} { margin: 6px 0; }
-    #${PANEL_ID} .hy7-ext-drawer { border-radius: 10px; }
+    #${PANEL_ID} {
+      width: 100%;
+      min-width: 0;
+      margin: 0 0 5px;
+      box-sizing: border-box;
+      font-stretch: normal;
+      letter-spacing: normal;
+    }
+    #${PANEL_ID} .hy7-ext-drawer { border-radius: 10px; min-width: 0; }
     #${PANEL_ID} .hy7-drawer-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 10px;
+      min-height: 34px;
+      padding: 5px 10px;
+      border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
+      border-radius: 10px;
+      box-sizing: border-box;
+      line-height: 1.35;
+      letter-spacing: normal;
+      font-stretch: normal;
       cursor: pointer;
       list-style: none;
       user-select: none;
@@ -29,18 +43,34 @@ function buildSettingsCss() {
       display: flex;
       align-items: center;
       gap: 8px;
+      flex: 1 1 auto;
       min-width: 0;
+      line-height: 1.35;
+    }
+    #${PANEL_ID} .hy7-drawer-title b {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-weight: 600;
+      letter-spacing: normal;
     }
     #${PANEL_ID} .hy7-ext-status {
+      flex: 0 0 auto;
       font-size: 11px;
       font-weight: 500;
+      line-height: 1.25;
       padding: 1px 7px;
       border-radius: 999px;
       border: 1px solid currentColor;
       opacity: 0.78;
       white-space: nowrap;
+      letter-spacing: normal;
     }
     #${PANEL_ID} .hy7-drawer-header .inline-drawer-icon {
+      flex: 0 0 auto;
+      font-size: calc(var(--mainFontSize, 15px) * 1.15);
+      line-height: 1;
       transition: transform 180ms ease;
     }
     #${PANEL_ID} .hy7-ext-drawer[open] > .hy7-drawer-header .inline-drawer-icon {
@@ -50,21 +80,29 @@ function buildSettingsCss() {
       display: grid;
       gap: 8px;
       padding: 10px 6px 6px;
+      min-width: 0;
     }
     #${PANEL_ID} .hy7-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
-    #${PANEL_ID} .hy7-row label { flex: 0 0 auto; font-size: 13px; }
+    #${PANEL_ID} .hy7-row label { flex: 0 0 auto; font-size: 13px; white-space: nowrap; line-height: 1.35; }
     #${PANEL_ID} .hy7-row select { flex: 1 1 auto; min-width: 0; }
     #${PANEL_ID} .hy7-check {
       display: flex;
       align-items: center;
       gap: 7px;
       font-size: 13px;
+      line-height: 1.4;
       cursor: pointer;
+    }
+    #${PANEL_ID} .hy7-check input[type="checkbox"] {
+      flex: 0 0 auto;
+      margin: 0;
+      transform: none;
     }
     #${PANEL_ID} .hy7-advanced {
       border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
