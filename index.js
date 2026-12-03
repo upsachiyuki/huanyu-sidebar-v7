@@ -1,17 +1,17 @@
-/* 寰宇侧边栏 v7 · v1.1.1 主编排入口
+/* 寰宇侧边栏 v7 · v1.1.2 主编排入口
  * 模块化原生 ESM：主题切换引擎 / 可折叠设置抽屉 / 置顶指令卡 / 单楼层 VN 翻页 / 阅读与视口增强
  */
 import { applyPowerUserSettings } from '/scripts/power-user.js';
-import { SKINS } from './themes.js?v=1.1.1';
-import { VERSION } from './src/constants.js?v=1.1.1';
-import { byId, getDirectMessages } from './src/utils.js?v=1.1.1';
-import { ctx, save, settings, skinActive } from './src/state.js?v=1.1.1';
-import { createThemeEngine, syncSkinAttributes } from './src/theme-engine.js?v=1.1.1';
-import { createSettingsPanel } from './src/settings-panel.js?v=1.1.1';
-import { createUserSummaryController } from './src/user-summary.js?v=1.1.1';
-import { createVnPagerController } from './src/vn-pager.js?v=1.1.1';
-import { createChatEnhancementsController } from './src/chat-enhancements.js?v=1.1.1';
-import { createViewportGuardController } from './src/viewport-guard.js?v=1.1.1';
+import { SKINS } from './themes.js?v=1.1.2';
+import { VERSION } from './src/constants.js?v=1.1.2';
+import { byId, getDirectMessages } from './src/utils.js?v=1.1.2';
+import { ctx, save, settings, skinActive } from './src/state.js?v=1.1.2';
+import { createThemeEngine, syncSkinAttributes } from './src/theme-engine.js?v=1.1.2';
+import { createSettingsPanel } from './src/settings-panel.js?v=1.1.2';
+import { createUserSummaryController } from './src/user-summary.js?v=1.1.2';
+import { createVnPagerController } from './src/vn-pager.js?v=1.1.2';
+import { createChatEnhancementsController } from './src/chat-enhancements.js?v=1.1.2';
+import { createViewportGuardController } from './src/viewport-guard.js?v=1.1.2';
 
 (() => {
   'use strict';

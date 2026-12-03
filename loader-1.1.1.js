@@ -1,2 +1,0 @@
-import './index.js?v=1.1.1';
-export { disableHuanyuV7, deleteHuanyuV7 } from './index.js?v=1.1.1';

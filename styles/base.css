@@ -693,6 +693,18 @@ code {
   background: var(--hy7-drawer-bg) !important;
 }
 
+/* 关闭模糊（fast_ui_mode / body.no-blur）时为覆盖抽屉补齐不透明底层，避免背后聊天正文透字干扰阅读 */
+body.no-blur #top-settings-holder > .drawer > .drawer-content:where(:not(#left-nav-panel):not(#right-nav-panel)),
+body.no-blur #AdvancedFormatting,
+body.no-blur #rm_api_block,
+body.no-blur #WorldInfo,
+body.no-blur #user-settings-block,
+body.no-blur #Backgrounds,
+body.no-blur #rm_extensions_block,
+body.no-blur #PersonaManagement {
+  background: linear-gradient(var(--hy7-drawer-bg), var(--hy7-drawer-bg)), var(--hy7-bg-base) !important;
+}
+
 #options,
 #extensionsMenu {
   border: 1px solid var(--hy7-panel-border) !important;
@@ -732,6 +744,14 @@ code {
   letter-spacing: normal;
   line-height: 1.3;
   white-space: nowrap;
+}
+
+#rm_extensions_block .menu_button,
+.extensions_info .menu_button {
+  width: fit-content;
+  max-width: 100%;
+  line-height: 1.35;
+  writing-mode: horizontal-tb;
 }
 
 #rm_extensions_block .menu_button_icon,

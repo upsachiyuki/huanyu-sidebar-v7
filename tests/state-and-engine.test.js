@@ -352,6 +352,10 @@ test('settings panel renders collapsed <details> drawers without inline-drawer-t
   assert.equal(doc.getElementById('hy7-ext-status').textContent, 'v4 剧场');
   assert.equal(doc.getElementById('hy7-v6-warn').hidden, false);
 
+  const settingsStyle = doc.getElementById('hy7-settings-css')?.textContent || '';
+  assert.match(settingsStyle, /#hy7-restore[\s\S]*width:\s*fit-content/);
+  assert.match(settingsStyle, /#hy7-restore[\s\S]*white-space:\s*nowrap/);
+
   panel.destroy();
   assert.equal(doc.getElementById('hy7-settings-panel'), null);
 });

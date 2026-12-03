@@ -1,5 +1,5 @@
 export const EXT = 'huanyu-sidebar-v7';
-export const VERSION = '1.1.1';
+export const VERSION = '1.1.2';
 
 export const SKIN_STYLESHEETS = Object.freeze({
   v4: 'styles/v4-theater.css',

@@ -105,7 +105,7 @@ function buildSettingsCss() {
       transform: none;
     }
     #${PANEL_ID} .hy7-advanced {
-      border: 1px solid var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14));
+      border: 1px solid var(--hy7-border-l2, var(--SmartThemeBorderColor, rgba(255, 255, 255, 0.14)));
       border-radius: 8px;
       padding: 4px 8px;
     }
@@ -133,7 +133,20 @@ function buildSettingsCss() {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+    #${PANEL_ID} .hy7-actions .menu_button,
+    #${PANEL_ID} #hy7-restore {
+      width: fit-content;
+      min-width: max-content;
+      max-width: 100%;
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 6px 14px;
+      white-space: nowrap;
+      line-height: 1.35;
+      writing-mode: horizontal-tb;
     }
     #${PANEL_ID} .hy7-ver { font-size: 11px; opacity: 0.55; }
     #${PANEL_ID} .hy7-warn {
